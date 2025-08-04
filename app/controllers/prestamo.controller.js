@@ -72,6 +72,7 @@ exports.findOne = (req, res) => {
 
 exports.returnBook = (req, res) => {
     const id = req.params.id;
+    const idLibro = req.body.libroID;
 
     Prestamo.update(req.body, {
         where: { id: id }
@@ -81,7 +82,7 @@ exports.returnBook = (req, res) => {
                 res.send({
                     message: "Prestamo was updated successfully."
                 });
-                Libro.update({ disponible: true }, { where: { id: id } });
+                Libro.update({ disponible: true }, { where: { id: idLibro } });
             } else {
                 res.send({
                     message: `Cannot update Prestamo with id=${id}. Maybe Prestamo was not found or id is empty!`
